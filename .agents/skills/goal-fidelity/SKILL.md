@@ -63,7 +63,7 @@ Use these named terminal states when the complete bundle cannot continue:
 | A required dependency is outside the authorized scope | `BLOCKED_SCOPE` |
 | A required acceptance check failed or cannot run | `VALIDATION_BLOCKED` |
 | The next action lies beyond the authorized bundle | `STOP_BOUNDARY_REACHED` |
-| A platform or owner approval denied the material action | `WAITING_FOR_OPERATOR` |
+| The objective is denied or no permitted action remains after an approval denial | `WAITING_FOR_OPERATOR` |
 
 An explicit owner authorization of the waiting action, or a material change to
 the input that caused the wait, resumes at that transition for one supported
