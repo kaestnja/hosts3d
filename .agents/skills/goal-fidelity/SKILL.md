@@ -63,7 +63,14 @@ Use these named terminal states when the complete bundle cannot continue:
 | A required dependency is outside the authorized scope | `BLOCKED_SCOPE` |
 | A required acceptance check failed or cannot run | `VALIDATION_BLOCKED` |
 | The next action lies beyond the authorized bundle | `STOP_BOUNDARY_REACHED` |
-| The objective is denied or no permitted action remains after an approval denial | `WAITING_FOR_OPERATOR` |
+| The objective is denied, or the agent has exhausted permitted actions after an approval denial | `WAITING_FOR_OPERATOR` |
+
+When a tool blocks an authorized operation while its objective remains
+permitted, complete agent-owned prerequisites. In the first
+`WAITING_FOR_OPERATOR` handoff, give the owner a copy-ready terminal one-liner
+for the exact remaining action when a supported command and its machine,
+target, inputs and effect are known. Include the expected success marker. Keep
+the operation waiting until the owner's result is verified.
 
 An explicit owner authorization of the waiting action, or a material change to
 the input that caused the wait, resumes at that transition for one supported
